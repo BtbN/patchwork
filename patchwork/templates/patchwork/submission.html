@@ -238,12 +238,10 @@
     </span>
   </td>
   <td>
-{% if check.target_url %}
-    <a href="{{ check.target_url }}">
-{% endif %}
+{% if check.description_long %}
+    <a href="{% url 'build-id' check_id=check.id  %}"> {{ check.description }} </a>
+{% else %}
     {{ check.description }}
-{% if check.target_url %}
-    </a>
 {% endif %}
   </td>
 </tr>

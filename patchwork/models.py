@@ -1095,6 +1095,9 @@ class Check(models.Model):
     description = models.TextField(
         blank=True, null=True, help_text='A brief description of the check.'
     )
+    description_long = models.TextField(
+        blank=True, null=True, help_text='Verbose build result.'
+    )
     context = models.SlugField(
         max_length=255,
         default='default',
@@ -1295,6 +1298,12 @@ class Event(models.Model):
 
     class Meta:
         ordering = ['-date']
+
+    def is_editable(self, user):
+        if not user.is_authenticated:
+            return False
+        #return user in user.profile.maintainer_projects.all()
+        return self.project in user.profile.maintainer_projects.all()
 
 
 class EmailConfirmation(models.Model):
