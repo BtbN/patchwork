@@ -76,6 +76,7 @@ class CheckSerializer(HyperlinkedModelSerializer):
             'target_url',
             'context',
             'description',
+            'description_long',
         )
         read_only_fields = ('date',)
         extra_kwargs = {

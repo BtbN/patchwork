@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% load humanize %}
+{% load syntax %}
+{% load person %}
+{% load patch %}
+
+
+{% block title %}{{submission.name}}{% endblock %}
+
+{% block body %}
+<div>
+	<p>
+	<pre>
+	{{ description_long|striptags }}
+	</pre>
+	</p>
+</div>
+{% endblock %}
+

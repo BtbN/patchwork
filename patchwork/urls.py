@@ -25,6 +25,7 @@ from patchwork.views import series as series_views
 from patchwork.views import user as user_views
 from patchwork.views import xmlrpc as xmlrpc_views
 
+from patchwork.views import build as build_views
 
 admin.autodiscover()
 
@@ -80,6 +81,11 @@ urlpatterns = [
         'patch/<int:patch_id>/',
         patch_views.patch_by_id,
         name='patch-id-redirect',
+    ),
+    path(
+        'check/<int:check_id>/',
+        build_views.build_detail,
+        name='build-id'
     ),
     # cover views
     path(
