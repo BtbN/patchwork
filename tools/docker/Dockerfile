@@ -7,7 +7,7 @@ ARG TZ="Australia/Canberra"
 ENV DEBIAN_FRONTEND noninteractive
 ENV PYTHONUNBUFFERED 1
 ENV PROJECT_HOME /home/patchwork/patchwork
-ENV DJANGO_SETTINGS_MODULE patchwork.settings.dev
+ENV DJANGO_SETTINGS_MODULE patchwork.settings.production
 
 RUN groupadd --gid=$GID patchwork && \
     useradd --uid=$UID --gid=$GID --create-home patchwork
@@ -31,8 +31,8 @@ RUN pip install wheel tox
 
 # we deliberately leave the requirements files in /opt so we can ping the user
 # in entrypoint.sh if they change
-COPY requirements-dev.txt requirements-test.txt /opt/
-RUN pip install -r /opt/requirements-dev.txt
+COPY requirements-prod.txt requirements-test.txt /opt/
+RUN pip install -r /opt/requirements-prod.txt
 
 COPY tools/docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
