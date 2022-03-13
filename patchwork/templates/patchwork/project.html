@@ -21,6 +21,7 @@
     <td><a href="{{ project.list_archive_url }}">{{ project.list_archive_url }}</a></td>
   </tr>
 {% endif %}
+{% if not maintainers == None %}
   <tr>
     <th>Maintainer{{ maintainers|length|pluralize }}</th>
     <td>
@@ -31,6 +32,7 @@
       {% endfor %}
     </td>
   </tr>
+{% endif %}
   <tr>
     <th>Patches </th>
     <td>{{ n_patches }} (+ {{ n_archived_patches }} archived)</td>

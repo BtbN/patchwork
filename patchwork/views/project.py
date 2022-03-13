@@ -34,7 +34,7 @@ def project_detail(request, project_id):
 
     context = {
         'project': project,
-        'maintainers': User.objects.filter(
+        'maintainers': None if settings.ADMINS_HIDE else User.objects.filter(
             profile__maintainer_projects=project
         ).select_related('profile'),
         'n_patches': patches.filter(archived=False).count(),
