@@ -29,7 +29,7 @@ from patchwork.views import xmlrpc as xmlrpc_views
 admin.autodiscover()
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('ffmpeg-admin-devel/', admin.site.urls),
     path('', project_views.project_list, name='project-list'),
     path(
         'project/<project_id>/list/',
