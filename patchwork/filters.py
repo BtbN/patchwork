@@ -197,9 +197,6 @@ class StateFilter(Filter):
     def __init__(self, filters):
         super(StateFilter, self).__init__(filters)
         self.state = None
-        # The state filter is enabled by default (to hide patches that don't
-        # require action)
-        self.applied = True
 
     @property
     def condition(self):
